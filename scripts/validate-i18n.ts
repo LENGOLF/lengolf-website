@@ -1572,6 +1572,7 @@ const OWN_SCRIPT_RULES: readonly OwnScriptRule[] = [
   { corpus: 'messages', kind: 'latin', path: 'LanguageSwitcher.zh', locales: ['ko'], reason: 'as above (the zh entry is Chinese)' },
   { corpus: 'messages', kind: 'latin', path: 'LanguageSwitcher.ko', locales: ['ja', 'zh'], reason: 'as above (the ko entry is Korean)' },
   { corpus: 'messages', kind: 'latin', path: 'ActivityPage.colLengolf', reason: 'brand column header' },
+  { corpus: 'messages', kind: 'latin', path: 'Footer.oneBangkokLink', locales: ['th', 'ja', 'ko', 'zh'], reason: 'venue name, printed in Latin in every locale. The target /one-bangkok/ is EN-only, so every locale lands on the English page' },
   { corpus: 'messages', kind: 'latin', path: 'Blog.faqTitleSuffix', locales: ['ja', 'ko', 'zh'], reason: 'FAQ' },
   { corpus: 'messages', kind: 'latin', path: 'AboutUs.stat1Value', locales: ['ja', 'ko', 'zh'], reason: 'Est. 2024, a badge; th writes it in Thai but the stat styling is kept in Latin in ja/ko/zh' },
   { corpus: 'messages', kind: 'latin', path: 'ClubRental.stat3Value', reason: 'Callaway' },

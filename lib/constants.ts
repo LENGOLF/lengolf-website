@@ -122,6 +122,14 @@ export const SOCIAL_LINKS = {
 
 export const BOOKING_URL = 'https://booking.len.golf/'
 
+/**
+ * One Bangkok opening: 10:00 Bangkok time (its first trading hour), 15 Dec 2026.
+ * Drives the pre-opening banner and metadata on /one-bangkok/ and the temporary
+ * strip on the EN homepage; all drop themselves after this instant, so nothing
+ * says "open" while the doors are still shut. Change it here if the opening slips.
+ */
+export const OBK_OPENS_AT = new Date('2026-12-15T10:00:00+07:00')
+
 export const NAV_ITEMS = [
   { label: 'HOME', href: '/' },
   { label: 'BAY RATES', href: '/golf' },

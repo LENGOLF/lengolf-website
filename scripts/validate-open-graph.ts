@@ -152,7 +152,7 @@ const HELPER_MODULE = '@/lib/open-graph'
  * two (32 across 31 since /junior-golf-academy/, 2026-10-11; 33 across 32 since /line/, 2026-10-18). On mismatch the failure prints the per-file inventory, because "bump
  * the number" is the right advice only when you added a page.
  */
-const EXPECTED_DECLARATIONS = Number(process.env.OG_EXPECTED_DECLARATIONS ?? 33)
+const EXPECTED_DECLARATIONS = Number(process.env.OG_EXPECTED_DECLARATIONS ?? 34)
 
 /**
  * Anti-vacuity floor for --self-test: the number of cases that must EXECUTE.

@@ -156,6 +156,15 @@ const routeTests: RouteTest[] = [
     expectedStatus: [200],
     contentMarker: '<main id="main-content">',
   },
+  // One Bangkok opens 15 Dec 2026. The page is live before then with an
+  // "Opening 15 December" banner (data-obk-opening-banner). The marker is the
+  // stable <main> shell on purpose: the banner removes itself after the opening
+  // date, so pinning its text would turn CI red on 15 Dec.
+  {
+    path: "/one-bangkok/",
+    expectedStatus: [200],
+    contentMarker: '<main id="main-content">',
+  },
   // /line/ was a 307 to lin.ee until 2026-10-18, and Google Ads disapproved the
   // LINE sitelinks that point at it ("Insufficient original content",
   // "Destination mismatch"). It must stay a real page: a redirect fails here
@@ -3502,6 +3511,10 @@ const seoTests: SeoTest[] = [
   { path: "/zh/golf/", locale: "zh" },
   { path: "/zh/lessons/", locale: "zh" },
   { path: "/corporate-golf-packages/", locale: "en" },
+  // One Bangkok. Asserts title, description, canonical, og:site_name and JSON-LD
+  // render. Content is pinned only by the stable <main> shell in routeTests, since
+  // the banner and metadata wording change on the opening date.
+  { path: "/one-bangkok/", locale: "en" },
   { path: "/golf-in-thailand-guide/", locale: "en" },
   { path: "/guide/what-is-a-golf-simulator/", locale: "en" },
   { path: "/faq/can-i-rent-golf-clubs-in-bangkok/", locale: "en" },
@@ -3713,9 +3726,10 @@ const seoTests: SeoTest[] = [
  * pinned entry and adding any other URL holds this count. Nor does it cover
  * the share-card assertions; see REQUIRED_OWN_OG_CARDS.
  */
+// +1 on 2026-12-03: /one-bangkok/ added to seoTests.
 // -1 on 2026-11-28: /second-hand-golf-clubs-bangkok/ left seoTests (unlisted,
 // now a 307). Restore it with the seoTests entry.
-const MIN_SEO_URLS = 46;
+const MIN_SEO_URLS = 47;
 
 /**
  * Anti-vacuity for the `titleContains` assertions in `seoTests`. Two-sided by
