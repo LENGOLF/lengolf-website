@@ -6,9 +6,10 @@ import SectionWrapper from '@/components/shared/SectionWrapper'
 import BookingCTA from '@/components/shared/BookingCTA'
 import ImageGallery from '@/components/shared/ImageGallery'
 import ServicesCarousel from '@/components/home/ServicesCarousel'
+import RawLink from 'next/link'
 import HeroVideo from '@/components/home/HeroVideo'
 import { services, getLessonPricingData, getLessonPriceFacts } from '@/data/pricing'
-import { BUSINESS_INFO, SITE_URL, SOCIAL_LINKS, storageUrl, storageImageUrl } from '@/lib/constants'
+import { BUSINESS_INFO, OBK_OPENS_AT, SITE_URL, SOCIAL_LINKS, storageUrl, storageImageUrl } from '@/lib/constants'
 import { getSiteFacts } from '@/lib/site-facts'
 import { getAlternates, getCanonical, OG_LOCALES, type Locale } from '@/lib/translated-routes'
 import { getFaqPageJsonLd, getAggregateRatingJsonLd, getBreadcrumbJsonLd, getHomePricingJsonLd } from '@/lib/jsonld'
@@ -183,6 +184,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(getAggregateRatingJsonLd(reviewsData.rating, reviewsData.totalReviews)) }}
         />
+      )}
+
+      {/* TEMPORARY: One Bangkok teaser. EN only (the target page is EN-only and the
+          copy is English). Drops itself after OBK_OPENS_AT; the page itself is
+          ISR (revalidate = 86400), so it can linger up to a day. Delete with the
+          opening - the banner and footer link are separate. */}
+      {locale === 'en' && Date.now() < OBK_OPENS_AT.getTime() && (
+        <RawLink
+          href="/one-bangkok/"
+          data-obk-home-strip=""
+          className="block bg-[#c8a96e] text-[#1a1a1a] transition-colors hover:bg-[#bd9d62]"
+        >
+          <p className="section-max-width section-padding py-3 text-center text-sm leading-relaxed md:text-base">
+            <strong className="font-black uppercase">New location coming soon!</strong> Our second LENGOLF at One
+            Bangkok opens soon. <span className="font-bold underline">See what&apos;s coming &rarr;</span>
+          </p>
+        </RawLink>
       )}
 
       {/* ── 1. Video Hero ── */}

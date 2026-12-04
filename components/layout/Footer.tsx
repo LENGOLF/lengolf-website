@@ -25,6 +25,9 @@ const DISCOVER_LINKS = [
   { key: 'golfCoursesLink', href: '/golf-courses/' as const },
   { key: 'hotelsLink', href: '/hotels/' as const },
   { key: 'faqLink', href: '/faq/' as const },
+  // EN-only page: hasTranslationForLocale is false for every locale, so all
+  // five render the unprefixed RawLink and land on the English page.
+  { key: 'oneBangkokLink', href: '/one-bangkok/' as const },
 ] as const
 
 const LEGAL_LINKS = [
